@@ -49,6 +49,21 @@ lerobot-teleoperate \
   --display_data=true
 ```
 
+Example teleoperation with bimanual Piper (two CAN busses):
+
+```shell
+lerobot-teleoperate \
+  --robot.type=bi_piper \
+  --robot.left_can=can0 \
+  --robot.right_can=can1 \
+  --robot.id=bimanual_piper \
+  --robot.cameras='{}' \
+  --teleop.type=bi_so101_leader \
+  --teleop.left_arm_port=/dev/ttyACM0 \
+  --teleop.right_arm_port=/dev/ttyACM1 \
+  --teleop.id=bimanual_leader
+```
+
 """
 
 import logging
@@ -64,6 +79,7 @@ from lerobot.cameras.realsense.configuration_realsense import RealSenseCameraCon
 from lerobot.robots import (  # noqa: F401
     Robot,
     RobotConfig,
+    bi_piper,
     bi_so100_follower,
     hope_jr,
     koch_follower,
@@ -75,6 +91,7 @@ from lerobot.robots import (  # noqa: F401
 from lerobot.teleoperators import (  # noqa: F401
     Teleoperator,
     TeleoperatorConfig,
+    bi_so101_leader,
     bi_so100_leader,
     gamepad,
     homunculus,
